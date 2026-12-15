@@ -1,0 +1,24 @@
+{
+  "name": "wilperes-motion-engine",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Motor de animação 2.5D flat (React + SVG + Remotion), 1080x1920 9:16 30fps",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts",
+    "still": "remotion still src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "check:style": "node scripts/check-style.mjs"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.550",
+    "@remotion/fonts": "^4.0.550",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.550"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.33",
+    "typescript": "^7.0.2"
+  }
+}
