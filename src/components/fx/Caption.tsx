@@ -13,14 +13,21 @@ import { FONT_FAMILY } from "../../fonts";
 
 type Word = { text: string; accent: boolean; index: number };
 
-const parse = (text: string): Word[] =>
-  text
+/** Separa em palavras; trechos entre *asteriscos* (uma ou várias palavras) viram destaque. */
+const parse = (text: string): Word[] => {
+  let inAccent = false;
+  return text
     .split(/\s+/)
     .filter(Boolean)
     .map((w, index) => {
-      const accent = /^\*.*\*[^\w]*$/.test(w);
+      const opens = w.startsWith("*");
+      const closes = /\*[^\w]*$/.test(w) && (w.length > 1 || !opens);
+      const accent = inAccent || opens;
+      if (opens) inAccent = true;
+      if (closes) inAccent = false;
       return { text: w.replace(/\*/g, ""), accent, index };
     });
+};
 
 const wrap = (words: Word[], maxChars: number): Word[][] => {
   const lines: Word[][] = [[]];

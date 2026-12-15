@@ -140,3 +140,12 @@ export const layerTransform = (cam: CameraState, depth: number): string => {
     `translate(${-CENTER.x - dx} ${-CENTER.y - dy})`,
   ].join(" ");
 };
+
+/** Converte um ponto do mundo (numa camada de profundidade `depth`) para a tela. */
+export const worldToScreen = (cam: CameraState, x: number, y: number, depth = 1) => {
+  const zoom = Math.pow(cam.zoom, depth);
+  return {
+    x: CENTER.x + (x - CENTER.x - (cam.x - CENTER.x) * depth) * zoom,
+    y: CENTER.y + (y - CENTER.y - (cam.y - CENTER.y) * depth) * zoom,
+  };
+};

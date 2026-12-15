@@ -98,9 +98,23 @@ export const sparklePath = (cx: number, cy: number, r: number, pinch = 0.22): st
  * Blob orgânico fechado (asteroides, nuvens, bactérias).
  * Raio varia suavemente por ângulo; `seed` garante formas repetíveis.
  */
-export const blobPath = (cx: number, cy: number, r: number, seed = 1, lumpiness = 0.18, points = 9): string => {
+export const blobPath = (
+  cx: number,
+  cy: number,
+  r: number,
+  seed = 1,
+  lumpiness = 0.18,
+  points = 9,
+  /** Tempo (ex.: frame/8) para a forma "respirar". */
+  time = 0,
+  /** Amplitude da ondulação viva (0 = forma fixa). */
+  wobble = 0,
+): string => {
   const rnd = seeded(seed);
-  const radii = Array.from({ length: points }, () => r * (1 - lumpiness + rnd() * lumpiness * 2));
+  const radii = Array.from(
+    { length: points },
+    (_, i) => r * (1 - lumpiness + rnd() * lumpiness * 2) * (1 + wobble * Math.sin(time + i * 1.7)),
+  );
   const pts = radii.map((rr, i) => {
     const a = (i / points) * Math.PI * 2;
     return [cx + Math.cos(a) * rr, cy + Math.sin(a) * rr] as [number, number];
@@ -117,6 +131,26 @@ export const blobPath = (cx: number, cy: number, r: number, seed = 1, lumpiness 
     d += `C ${c1[0]} ${c1[1]} ${c2[0]} ${c2[1]} ${p2[0]} ${p2[1]} `;
   }
   return d + "Z";
+};
+
+/**
+ * Faixa com borda superior ondulada (camadas de terreno, pele, água).
+ * Vai de x0 a x1, borda em y, preenchida até `bottom`.
+ */
+export const wavyBandPath = (
+  x0: number,
+  x1: number,
+  y: number,
+  bottom: number,
+  amp = 10,
+  wavelength = 240,
+  phase = 0,
+): string => {
+  let d = `M ${x0} ${bottom} L ${x0} ${y + Math.sin(phase) * amp} `;
+  for (let x = x0; x <= x1; x += 20) {
+    d += `L ${x} ${y + Math.sin((x / wavelength) * Math.PI * 2 + phase) * amp} `;
+  }
+  return d + `L ${x1} ${bottom} Z`;
 };
 
 /** Gerador pseudoaleatório determinístico (mulberry32) — mesma cena, mesmo resultado. */

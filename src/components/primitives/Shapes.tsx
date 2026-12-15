@@ -95,6 +95,9 @@ export const Blob: React.FC<{
   shadow?: number;
   /** Crescente de luz (px). Deixe 0 em formas escuras de fundo: vira "contorno". */
   highlight?: number;
+  /** Forma viva: tempo e amplitude da ondulação. */
+  time?: number;
+  wobble?: number;
 }> = ({
   cx,
   cy,
@@ -104,9 +107,11 @@ export const Blob: React.FC<{
   lumpiness = 0.18,
   shadow,
   highlight = 0,
+  time = 0,
+  wobble = 0,
 }) => (
   <Shaded
-    shape={(fill) => <path d={blobPath(cx, cy, r, seed, lumpiness)} fill={fill} />}
+    shape={(fill) => <path d={blobPath(cx, cy, r, seed, lumpiness, 9, time, wobble)} fill={fill} />}
     color={color}
     shadow={shadow ?? r * 0.4}
     highlight={highlight}
