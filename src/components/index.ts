@@ -11,3 +11,4 @@ export * from "./fx/Caption";
 export * from "./fx/Iris";
 export * from "./fx/FlashRing";
 export * from "./fx/Meter";
+export * from "./fx/DepthHUD";
