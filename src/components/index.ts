@@ -7,3 +7,6 @@ export * from "./fx/Glow";
 export * from "./fx/StarField";
 export * from "./fx/Burst";
 export * from "./fx/Tag";
+export * from "./fx/Caption";
+export * from "./fx/Iris";
+export * from "./fx/FlashRing";

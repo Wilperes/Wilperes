@@ -21,13 +21,16 @@ const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 export const wipe = (frame: number, start: number, duration = 8): number =>
   interpolate(frame, [start, start + duration], [0, 1], { ...clamp, easing: Easing.bezier(0.2, 0.9, 0.3, 1) });
 
-/** Raio de íris: fecha (cobre) a tela a partir de `start`. */
-export const irisClose = (frame: number, start: number, duration = 12): number => {
+/**
+ * Raio do FURO da íris (tudo fora dele fica coberto).
+ * irisClose: o furo encolhe até 0 → tela coberta.
+ * irisOpen:  o furo cresce a partir de 0 → revela a cena.
+ */
+export const irisClose = (frame: number, start: number, duration = 18): number => {
   const max = Math.hypot(VIDEO.width, VIDEO.height) * 0.6;
-  return interpolate(frame, [start, start + duration], [0, max], { ...clamp, easing: Easing.bezier(0.6, 0, 0.8, 0.6) });
+  return interpolate(frame, [start, start + duration], [max, 0], { ...clamp, easing: Easing.bezier(0.6, 0, 0.85, 0.5) });
 };
 
-/** Raio de íris abrindo (revela a cena nova). */
 export const irisOpen = (frame: number, start: number, duration = 14): number => {
   const max = Math.hypot(VIDEO.width, VIDEO.height) * 0.6;
   return interpolate(frame, [start, start + duration], [0, max], { ...clamp, easing: Easing.bezier(0.2, 0.8, 0.3, 1) });

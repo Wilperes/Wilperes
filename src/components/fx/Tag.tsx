@@ -20,7 +20,9 @@ export const Tag: React.FC<{
   /** Ancoragem horizontal do texto. */
   anchor?: "start" | "middle";
   sub?: string;
-}> = ({ x, y, text, start, color = PALETTE.magenta, textColor = "#FFFFFF", fontSize = 44, anchor = "middle", sub }) => {
+  /** Quadro em que a etiqueta sai (wipe para a direita). */
+  end?: number;
+}> = ({ x, y, text, start, color = PALETTE.magenta, textColor = "#FFFFFF", fontSize = 44, anchor = "middle", sub, end }) => {
   const frame = useCurrentFrame();
   const clipId = useSvgId("tag");
   const padX = fontSize * 0.45;
@@ -30,13 +32,15 @@ export const Tag: React.FC<{
   const h = fontSize + padY * 2;
   const left = anchor === "middle" ? x - w / 2 : x;
   const p = wipe(frame, start, 8);
+  const q = end !== undefined ? wipe(frame, end, 7) : 0;
+  if (frame < start || q >= 1) return null;
   const lift = (1 - pop(frame, start, "snappy")) * 14;
 
   return (
     <g transform={`translate(0 ${lift})`}>
       <defs>
         <clipPath id={clipId}>
-          <rect x={left} y={y - h / 2} width={w * p} height={h + (sub ? fontSize * 1.1 : 0)} />
+          <rect x={left + w * q} y={y - h / 2} width={Math.max(0, w * (p - q))} height={h + (sub ? fontSize * 1.1 : 0)} />
         </clipPath>
       </defs>
       <g clipPath={`url(#${clipId})`}>

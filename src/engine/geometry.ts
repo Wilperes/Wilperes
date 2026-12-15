@@ -32,6 +32,21 @@ export const capsulePath = (x1: number, y1: number, x2: number, y2: number, r: n
 };
 
 /**
+ * Anel preenchido (substitui círculo com stroke). Use com fillRule="evenodd".
+ */
+export const ringPath = (cx: number, cy: number, rOuter: number, rInner: number): string =>
+  ellipseRingPath(cx, cy, rOuter, rOuter, Math.max(0, rOuter - rInner));
+
+/** Anel elíptico preenchido (órbitas vistas em perspectiva). Use com fillRule="evenodd". */
+export const ellipseRingPath = (cx: number, cy: number, rx: number, ry: number, thickness: number): string => {
+  const e = (a: number, b: number) =>
+    `M ${cx - a} ${cy} A ${a} ${b} 0 1 0 ${cx + a} ${cy} A ${a} ${b} 0 1 0 ${cx - a} ${cy} Z`;
+  const irx = Math.max(0.01, rx - thickness);
+  const iry = Math.max(0.01, ry - thickness * (ry / Math.max(rx, 0.01)));
+  return `${e(rx, ry)} ${e(irx, iry)}`;
+};
+
+/**
  * Polígono com cantos arredondados (raio uniforme).
  * `points` em ordem horária ou anti-horária.
  */
